@@ -2,6 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   escapeHtml,
+  formatDelimitedList,
+  sortProjectsNewestFirst,
+  getProjectExternalLink,
   filterExperienceHighlights,
   findProjectById,
   findPipelineNodeById,
@@ -169,4 +172,40 @@ test("resolveActiveSectionId resolves top, mid-scroll, bottom, and empty section
     }),
     "about"
   );
+});
+
+test("formatDelimitedList filters blanks and joins with separator", () => {
+  assert.equal(formatDelimitedList(["Dart", "", "  Java  ", null]), "Dart · Java");
+  assert.equal(formatDelimitedList([], " | "), "");
+  assert.equal(formatDelimitedList(null), "");
+});
+
+test("sortProjectsNewestFirst orders by start descending without mutating source", () => {
+  const sample = [
+    { id: "old", start: "2020-09" },
+    { id: "mid", start: "2022-01" },
+    { id: "new", start: "2026-03" },
+  ];
+  const sorted = sortProjectsNewestFirst(sample);
+  assert.deepEqual(
+    sorted.map((p) => p.id),
+    ["new", "mid", "old"]
+  );
+  assert.equal(sample[0].id, "old");
+  assert.deepEqual(sortProjectsNewestFirst(null), []);
+});
+
+test("getProjectExternalLink validates protocol and returns safe link metadata", () => {
+  assert.deepEqual(
+    getProjectExternalLink({
+      link: { href: "https://github.com/zzulfiqor/demo", label: "View repo" },
+    }),
+    { href: "https://github.com/zzulfiqor/demo", label: "View repo" }
+  );
+  assert.equal(
+    getProjectExternalLink({ link: { href: "javascript:alert(1)" } }),
+    null
+  );
+  assert.equal(getProjectExternalLink({}), null);
+  assert.equal(getProjectExternalLink(null), null);
 });

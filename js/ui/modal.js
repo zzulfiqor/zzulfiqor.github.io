@@ -1,8 +1,16 @@
 import { prefersReducedMotion } from "./toast.js";
 
 const MODAL_EXIT_FALLBACK_MS = 240;
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not(:disabled), input:not(:disabled), textarea:not(:disabled), select:not(:disabled), [tabindex]:not([tabindex="-1"])';
 
 let lastFocusedBeforeModal = null;
+
+function getVisibleFocusable(modal) {
+  return Array.from(modal.querySelectorAll(FOCUSABLE_SELECTOR)).filter(
+    (el) => el instanceof HTMLElement && !el.hidden && el.offsetParent !== null
+  );
+}
 
 /**
  * Opens an accessible modal dialog and moves focus to its close control.
@@ -63,7 +71,7 @@ export function closeModal(modal) {
 }
 
 /**
- * Binds backdrop click and Escape-key dismissal across all modals.
+ * Binds backdrop click, Escape-key dismissal, and keyboard focus trapping across modals.
  */
 export function initModalListeners() {
   document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
@@ -78,9 +86,28 @@ export function initModalListeners() {
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape") return;
-    document
-      .querySelectorAll(".modal-backdrop:not([hidden])")
-      .forEach((modal) => closeModal(modal));
+    const activeModal = document.querySelector(".modal-backdrop:not([hidden])");
+    if (!(activeModal instanceof HTMLElement)) return;
+
+    if (event.key === "Escape") {
+      closeModal(activeModal);
+      return;
+    }
+
+    if (event.key !== "Tab") return;
+
+    const focusables = getVisibleFocusable(activeModal);
+    if (focusables.length === 0) return;
+
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+
+    if (event.shiftKey && (document.activeElement === first || !activeModal.contains(document.activeElement))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
   });
 }

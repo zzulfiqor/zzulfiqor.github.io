@@ -13,6 +13,56 @@ export function escapeHtml(value) {
 }
 
 /**
+ * Joins non-empty values into a single readable text line.
+ * @param {Array<string>} items
+ * @param {string} [separator=" · "]
+ * @returns {string}
+ */
+export function formatDelimitedList(items, separator = " · ") {
+  if (!Array.isArray(items)) return "";
+  return items
+    .map((item) => String(item ?? "").trim())
+    .filter(Boolean)
+    .join(separator);
+}
+
+/**
+ * Returns a new list of projects ordered newest-first by start date string (YYYY or YYYY-MM).
+ * @param {Array<{start?: string}>} projects
+ * @returns {Array<object>}
+ */
+export function sortProjectsNewestFirst(projects) {
+  if (!Array.isArray(projects)) return [];
+  return [...projects].sort((a, b) =>
+    String(b?.start || "").localeCompare(String(a?.start || ""))
+  );
+}
+
+/**
+ * Extracts a safe external project link when defined with http/https protocol.
+ * Returns null if the project has no dedicated link.
+ * @param {{link?: {href?: string, label?: string}} | null | undefined} project
+ * @returns {{href: string, label: string} | null}
+ */
+export function getProjectExternalLink(project) {
+  const href = project?.link?.href;
+  const label = project?.link?.label;
+  if (!href || typeof href !== "string") return null;
+  try {
+    const parsed = new URL(href);
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+      return null;
+    }
+    return {
+      href: parsed.toString(),
+      label: typeof label === "string" && label.trim() ? label.trim() : "Open external link",
+    };
+  } catch {
+    return null;
+  }
+}
+
+/**
  * Filters experience highlight items by architectural layer.
  * Returns all items when layer is "all" or omitted.
  * @param {Array<{layer: string, text: string}>} highlights

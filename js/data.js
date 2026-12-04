@@ -17,7 +17,7 @@ export const PROFILE = {
 
 export const HIGHLIGHTS = [
   {
-    value: "May 2023 – Present",
+    value: "May 2023 - Present",
     label: "Software Developer · X/Link",
     icon: "briefcase",
   },
@@ -110,7 +110,7 @@ export const SKILL_GROUPS = [
 export const EXPERIENCE = {
   role: "Software Developer",
   company: "X/Link Software",
-  period: "May 2023 – Present",
+  period: "May 2023 - Present",
   start: "2023-05",
   layers: [
     { id: "all", label: "All Highlights" },
@@ -182,7 +182,7 @@ export const PROJECTS = [
     title: "Wadja Institute",
     role: "Mobile Developer (Flutter)",
     client: "PT Wadja Karya Dunia",
-    period: "Dec 2025 – Mar 2026",
+    period: "Dec 2025 - Mar 2026",
     start: "2025-12",
     category: "Freelance",
     stack: ["Flutter", "Dart", "Google Play"],
@@ -204,7 +204,7 @@ export const PROJECTS = [
     id: "halanesia",
     title: "Halanesia",
     role: "Flutter Developer (Contract)",
-    period: "Jan 2022 – Jul 2022",
+    period: "Jan 2022 - Jul 2022",
     start: "2022-01",
     category: "E-Commerce",
     stack: ["Flutter", "Dart", "Firebase", "GetX"],
@@ -221,7 +221,7 @@ export const PROJECTS = [
     id: "topkarir",
     title: "TopKarir",
     role: "Flutter Developer",
-    period: "Nov 2021 – Jan 2022",
+    period: "Nov 2021 - Jan 2022",
     start: "2021-11",
     category: "Career Platform",
     stack: ["Flutter", "Dart", "QuickApply UI"],
@@ -237,7 +237,7 @@ export const PROJECTS = [
     title: "EGP Akses",
     role: "Flutter Developer (Freelance)",
     client: "PT. Esa Garda Pratama",
-    period: "Jun 2021 – Dec 2021",
+    period: "Jun 2021 - Dec 2021",
     start: "2021-06",
     category: "Workforce Ops",
     stack: ["Flutter", "Dart", "Firebase", "BLoC"],
@@ -259,7 +259,7 @@ export const PROJECTS = [
     title: "CRSL Warehouse Inventory",
     role: "Flutter Developer (Freelance)",
     client: "CRSL",
-    period: "Apr 2021 – May 2021",
+    period: "Apr 2021 - May 2021",
     start: "2021-04",
     category: "Inventory",
     stack: ["Flutter", "Dart", "Firebase", "GetX"],
@@ -290,7 +290,7 @@ export const PROJECTS = [
     id: "amikom-center",
     title: "Amikom Center",
     role: "Android Programmer (Internship)",
-    period: "Sep 2020 – Nov 2020",
+    period: "Sep 2020 - Nov 2020",
     start: "2020-09",
     category: "Internship",
     stack: ["Android", "Dart"],
@@ -302,7 +302,7 @@ export const PROJECTS = [
 export const EDUCATION = {
   degree: "Bachelor of Informatics",
   institution: "Universitas Amikom Yogyakarta",
-  period: "Sep 2017 – Dec 2022",
+  period: "Sep 2017 - Dec 2022",
   location: "Yogyakarta, Indonesia",
   gpa: "3.69 / 4.00",
   coursework: [
@@ -313,8 +313,8 @@ export const EDUCATION = {
     "Human-Computer Interaction",
   ],
   earlier: [
-    { school: "MA Salafiyah Kajen", track: "Science (IPA)", period: "2012 – 2015" },
-    { school: "MTs Salafiyah Kajen", track: "Science (IPA)", period: "2009 – 2012" },
+    { school: "MA Salafiyah Kajen", track: "Science (IPA)", period: "2012 - 2015" },
+    { school: "MTs Salafiyah Kajen", track: "Science (IPA)", period: "2009 - 2012" },
   ],
 };
 

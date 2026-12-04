@@ -7,9 +7,13 @@ import {
   SKILL_GROUPS,
   WRITING,
 } from "../data.js";
-import { escapeHtml, filterExperienceHighlights } from "../utils.js";
+import {
+  filterExperienceHighlights,
+  formatDelimitedList,
+  getProjectExternalLink,
+} from "../utils.js";
+import { bindTablistKeyboard, el, replaceContent } from "../ui/dom.js";
 import { openModal } from "../ui/modal.js";
-import { renderIcon } from "../ui/icons.js";
 
 const LAYER_LABELS = {
   frontend: "Flutter Web & UI/UX",
@@ -20,189 +24,233 @@ const LAYER_LABELS = {
 function renderExperience(activeLayer = "all") {
   const tabsContainer = document.getElementById("exp-layer-tabs");
   const listContainer = document.getElementById("exp-highlights-list");
+  const statusEl = document.getElementById("exp-filter-status");
   if (!tabsContainer || !listContainer) return;
 
-  tabsContainer.innerHTML = EXPERIENCE.layers
-    .map(
-      (layer) => `
-        <button
-          type="button"
-          class="layer-tab"
-          role="tab"
-          aria-selected="${layer.id === activeLayer}"
-          data-layer="${escapeHtml(layer.id)}"
-        >
-          ${escapeHtml(layer.label)}
-        </button>
-      `
-    )
-    .join("");
+  const tabNodes = EXPERIENCE.layers.map((layer) => {
+    const isSelected = layer.id === activeLayer;
+    return el("button", {
+      type: "button",
+      className: "layer-tab",
+      role: "tab",
+      text: layer.label,
+      "aria-selected": String(isSelected),
+      tabindex: isSelected ? "0" : "-1",
+      dataset: { layer: layer.id },
+    });
+  });
+
+  replaceContent(tabsContainer, tabNodes);
 
   const items = filterExperienceHighlights(EXPERIENCE.highlights, activeLayer);
-  listContainer.innerHTML = items
-    .map(
-      (item, index) => `
-        <li class="timeline-item">
-          <span class="timeline-node" aria-hidden="true">${String(
-            index + 1
-          ).padStart(2, "0")}</span>
-          <div class="timeline-card spotlight-card">
-            <span class="timeline-layer-badge">${escapeHtml(
-              LAYER_LABELS[item.layer] || "Engineering"
-            )}</span>
-            <p class="timeline-text">${escapeHtml(item.text)}</p>
-          </div>
-        </li>
-      `
+  const activeMeta = EXPERIENCE.layers.find((layer) => layer.id === activeLayer);
+
+  if (statusEl) {
+    statusEl.textContent =
+      activeLayer === "all"
+        ? `Showing all ${items.length} engineering highlights`
+        : `Showing ${items.length} of ${EXPERIENCE.highlights.length} highlights in ${
+            activeMeta?.label || activeLayer
+          }`;
+  }
+
+  const listNodes = items.map((item, index) =>
+    el(
+      "li",
+      { className: "timeline-item" },
+      el("span", {
+        className: "timeline-num",
+        "aria-hidden": "true",
+        text: String(index + 1).padStart(2, "0"),
+      }),
+      el(
+        "div",
+        {},
+        el("span", {
+          className: "timeline-layer-label",
+          text: LAYER_LABELS[item.layer] || "Engineering",
+        }),
+        el("p", { className: "timeline-text", text: item.text })
+      )
     )
-    .join("");
+  );
+
+  replaceContent(listContainer, listNodes);
 }
 
-function renderCvSheet() {
+function renderEducationAndCredentials() {
   const courseworkEl = document.getElementById("coursework-list");
   if (courseworkEl) {
-    courseworkEl.innerHTML = EDUCATION.coursework
-      .map((course) => `<span class="tech-pill">${escapeHtml(course)}</span>`)
-      .join("");
+    courseworkEl.textContent = formatDelimitedList(EDUCATION.coursework);
   }
 
   const earlierEl = document.getElementById("edu-earlier-list");
   if (earlierEl) {
-    earlierEl.innerHTML = EDUCATION.earlier
-      .map(
-        (e) => `<li><strong>${escapeHtml(e.school)}</strong><span>${escapeHtml(
-          e.track
-        )} · ${escapeHtml(e.period)}</span></li>`
+    const earlierNodes = EDUCATION.earlier.map((item) =>
+      el(
+        "li",
+        {},
+        el("strong", { text: item.school }),
+        el("span", { text: `${item.track} · ${item.period}` })
       )
-      .join("");
+    );
+    replaceContent(earlierEl, earlierNodes);
   }
 
   const certListEl = document.getElementById("cert-list");
   if (certListEl) {
-    certListEl.innerHTML = CERTIFICATIONS.map((c) => {
-      const title = c.url
-        ? `<a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(
-            c.title
-          )}</a>`
-        : escapeHtml(c.title);
-      return `<li class="cert-row">
-          <span class="cert-icon" aria-hidden="true">${renderIcon("award", 18)}</span>
-          <div>
-            <h4 class="cert-title">${title}</h4>
-            <p class="cert-issuer">${escapeHtml(c.issuer)} · ${escapeHtml(c.year)}</p>
-          </div>
-        </li>`;
-    }).join("");
+    const certNodes = CERTIFICATIONS.map((cert) => {
+      const safeHref = getProjectExternalLink({ link: { href: cert.url, label: cert.title } })?.href;
+      const titleNode = safeHref
+        ? el("a", {
+            href: safeHref,
+            target: "_blank",
+            rel: "noopener noreferrer",
+            text: cert.title,
+          })
+        : document.createTextNode(cert.title);
+
+      return el(
+        "li",
+        { className: "cert-row" },
+        el("p", { className: "cert-title" }, titleNode),
+        el("p", {
+          className: "cert-issuer",
+          text: `${cert.issuer} · ${cert.year}`,
+        })
+      );
+    });
+    replaceContent(certListEl, certNodes);
   }
 
   const writingEl = document.getElementById("writing-list");
   if (writingEl) {
-    writingEl.innerHTML = WRITING.map(
-      (post, index) => `<li class="writing-item">
-          <span class="writing-index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
-          <div>
-            <h3 class="writing-title">${escapeHtml(post.title)}</h3>
-            <p class="writing-summary">${escapeHtml(post.summary)}</p>
-          </div>
-        </li>`
-    ).join("");
+    const writingNodes = WRITING.map((post, index) =>
+      el(
+        "li",
+        { className: "writing-item" },
+        el("span", {
+          className: "writing-index",
+          "aria-hidden": "true",
+          text: String(index + 1).padStart(2, "0"),
+        }),
+        el(
+          "div",
+          {},
+          el("h3", { className: "writing-title", text: post.title }),
+          el("p", { className: "writing-summary", text: post.summary })
+        )
+      )
+    );
+    replaceContent(writingEl, writingNodes);
   }
+}
 
+function renderCvSheet() {
   const cvSheet = document.getElementById("cv-sheet-content");
   if (!cvSheet) return;
 
-  cvSheet.innerHTML = `
-    <div class="cv-sheet-header">
-      <h4>${escapeHtml(PROFILE.fullName.toUpperCase())}</h4>
-      <p class="cv-sheet-role">${escapeHtml(PROFILE.role)}</p>
-      <p class="cv-sheet-contact">
-        ${escapeHtml(PROFILE.location)} | ${escapeHtml(
-    PROFILE.phoneDisplay
-  )} | ${escapeHtml(PROFILE.email)} | ${escapeHtml(PROFILE.githubDisplay)} | ${escapeHtml(
-    PROFILE.linkedinDisplay
-  )}
-      </p>
-    </div>
+  const contactLine = formatDelimitedList(
+    [
+      PROFILE.location,
+      PROFILE.phoneDisplay,
+      PROFILE.email,
+      PROFILE.githubDisplay,
+      PROFILE.linkedinDisplay,
+    ],
+    " | "
+  );
 
-    <h3>Professional Summary</h3>
-    <p>${escapeHtml(PROFILE.summary)}</p>
+  const skillNodes = SKILL_GROUPS.map((group) =>
+    el(
+      "li",
+      {},
+      el("strong", { text: `${group.title}: ` }),
+      document.createTextNode(group.items.join(", "))
+    )
+  );
 
-    <h3>Technical Skills</h3>
-    <ul>
-      ${SKILL_GROUPS.map(
-        (group) =>
-          `<li><strong>${escapeHtml(group.title)}:</strong> ${group.items
-            .map(escapeHtml)
-            .join(", ")}</li>`
-      ).join("")}
-    </ul>
+  const expNodes = EXPERIENCE.highlights.map((h) => el("li", { text: h.text }));
 
-    <h3>Professional Experience</h3>
-    <p><strong>${escapeHtml(EXPERIENCE.role)} | ${escapeHtml(
-    EXPERIENCE.company
-  )}</strong> (${escapeHtml(EXPERIENCE.period)})</p>
-    <ul>
-      ${EXPERIENCE.highlights
-        .map((h) => `<li>${escapeHtml(h.text)}</li>`)
-        .join("")}
-    </ul>
+  const projectNodes = PROJECTS.map((p) =>
+    el(
+      "li",
+      {},
+      el("strong", { text: `${p.role} | ${p.title}` }),
+      document.createTextNode(` (${p.period}): ${p.details.join(" ")}`)
+    )
+  );
 
-    <h3>Selected Projects</h3>
-    <ul>
-      ${PROJECTS.map(
-        (p) =>
-          `<li><strong>${escapeHtml(p.role)} | ${escapeHtml(
-            p.title
-          )}</strong> (${escapeHtml(p.period)}): ${p.details
-            .map(escapeHtml)
-            .join(" ")}</li>`
-      ).join("")}
-    </ul>
+  const earlierNodes = EDUCATION.earlier.map((e) =>
+    el("li", { text: `${e.school}, ${e.track} (${e.period})` })
+  );
 
-    <h3>Education</h3>
-    <p>
-      <strong>${escapeHtml(EDUCATION.degree)} | ${escapeHtml(
-    EDUCATION.institution
-  )}</strong>
-      (${escapeHtml(EDUCATION.period)} | ${escapeHtml(EDUCATION.location)})<br />
-      GPA: ${escapeHtml(EDUCATION.gpa)}<br />
-      Relevant coursework: ${EDUCATION.coursework.map(escapeHtml).join(", ")}.
-    </p>
-    <ul>
-      ${EDUCATION.earlier
-        .map(
-          (e) =>
-            `<li>${escapeHtml(e.school)}, ${escapeHtml(e.track)} (${escapeHtml(e.period)})</li>`
-        )
-        .join("")}
-    </ul>
+  const certNodes = CERTIFICATIONS.map((c) =>
+    el("li", { text: `${c.issuer}: ${c.title} (${c.year})` })
+  );
 
-    <h3>Certifications &amp; Assessments</h3>
-    <ul>
-      ${CERTIFICATIONS.map(
-        (c) =>
-          `<li>${escapeHtml(c.issuer)}: ${escapeHtml(c.title)} (${escapeHtml(
-            c.year
-          )})</li>`
-      ).join("")}
-    </ul>
-  `;
+  replaceContent(
+    cvSheet,
+    el(
+      "div",
+      { className: "cv-sheet-header" },
+      el("p", { className: "cv-sheet-name", text: PROFILE.fullName }),
+      el("p", { className: "cv-sheet-role", text: PROFILE.role }),
+      el("p", { className: "cv-sheet-contact", text: contactLine })
+    ),
+    el("h3", { text: "Professional Summary" }),
+    el("p", { text: PROFILE.summary }),
+    el("h3", { text: "Technical Skills" }),
+    el("ul", {}, skillNodes),
+    el("h3", { text: "Professional Experience" }),
+    el(
+      "p",
+      {},
+      el("strong", { text: `${EXPERIENCE.role} | ${EXPERIENCE.company}` }),
+      document.createTextNode(` (${EXPERIENCE.period})`)
+    ),
+    el("ul", {}, expNodes),
+    el("h3", { text: "Selected Projects" }),
+    el("ul", {}, projectNodes),
+    el("h3", { text: "Education" }),
+    el(
+      "p",
+      {},
+      el("strong", { text: `${EDUCATION.degree} | ${EDUCATION.institution}` }),
+      document.createTextNode(` (${EDUCATION.period} | ${EDUCATION.location})`),
+      el("br"),
+      document.createTextNode(`GPA: ${EDUCATION.gpa}`),
+      el("br"),
+      document.createTextNode(`Relevant coursework: ${EDUCATION.coursework.join(", ")}.`)
+    ),
+    el("ul", {}, earlierNodes),
+    el("h3", { text: "Certifications & Assessments" }),
+    el("ul", {}, certNodes)
+  );
 }
 
 /**
- * Initializes the sticky experience timeline, education card, and printable CV triggers.
+ * Initializes the experience timeline, education/credentials blocks, writing list, and CV sheet.
  */
 export function initExperienceSection() {
   renderExperience("all");
+  renderEducationAndCredentials();
   renderCvSheet();
 
-  document.getElementById("exp-layer-tabs")?.addEventListener("click", (event) => {
-    const tab = event.target.closest("[data-layer]");
-    if (!tab) return;
+  const tabsContainer = document.getElementById("exp-layer-tabs");
+  tabsContainer?.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const tab = target.closest("[data-layer]");
+    if (!(tab instanceof HTMLElement)) return;
     renderExperience(tab.dataset.layer);
   });
 
-  ["open-cv-btn", "about-cv-btn", "mobile-open-cv-btn"].forEach((id) => {
+  bindTablistKeyboard(tabsContainer, "[data-layer]", (tab) => {
+    renderExperience(tab.dataset.layer);
+  });
+
+  ["open-cv-btn", "mobile-open-cv-btn"].forEach((id) => {
     document.getElementById(id)?.addEventListener("click", (event) => {
       openModal("cv-modal", event.currentTarget);
     });

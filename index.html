@@ -9,7 +9,12 @@
       content="Flutter Web Developer in South Jakarta, Indonesia. I build Flutter web and mobile apps, reusable Flutter Web frameworks, Spring Boot APIs, and SQL reporting."
     />
     <meta name="author" content="Ahmad Zuhair Dzulfiqor" />
-    <meta name="theme-color" content="#090c15" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; form-action 'self' mailto:; object-src 'none';"
+    />
+    <!-- TODO(security): Static GitHub Pages hosting cannot emit HTTP response headers (X-Frame-Options, CSP frame-ancestors, X-Content-Type-Options: nosniff); apply these at edge/proxy if self-hosted. -->
     <link rel="canonical" href="https://zzulfiqor.github.io/" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 
@@ -37,7 +42,7 @@
     />
     <meta name="twitter:image" content="https://zzulfiqor.github.io/assets/og-image.jpg" />
 
-    <!-- Structured data: lets search engines show a Person knowledge panel -->
+    <!-- Structured data: non-executable JSON-LD Person profile -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -65,9 +70,6 @@
             "Flutter",
             "Dart",
             "Flutter Web",
-            "Flutter Web Development",
-            "Cross-platform App Development",
-            "Mobile Development",
             "Spring Boot",
             "SQL Server",
             "MySQL",
@@ -88,7 +90,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/styles.css" />
@@ -100,33 +102,23 @@
       <div class="header-bar">
         <div class="container header-inner">
           <a class="brand" href="#top" aria-label="Ahmad Zuhair Dzulfiqor, back to top">
-            <span>Ahmad <span class="brand-accent">Zuhair</span></span>
+            <span>Ahmad <span class="brand-mark">Zuhair</span></span>
           </a>
 
           <nav class="primary-nav" aria-label="Primary navigation">
             <ul class="nav-list">
-              <li><a class="nav-link" href="#about">About</a></li>
+              <li><a class="nav-link" href="#about">Architecture</a></li>
               <li><a class="nav-link" href="#skills">Skills</a></li>
               <li><a class="nav-link" href="#projects">Projects</a></li>
               <li><a class="nav-link" href="#experience">Experience</a></li>
               <li><a class="nav-link" href="#writing">Writing</a></li>
               <li><a class="nav-link" href="#contact">Contact</a></li>
             </ul>
-            <span
-              class="nav-active-bar"
-              id="nav-active-bar"
-              aria-hidden="true"
-            ></span>
+            <span class="nav-active-bar" id="nav-active-bar" aria-hidden="true"></span>
           </nav>
 
           <div class="header-actions">
-            <button
-              type="button"
-              class="nav-cv-btn"
-              id="open-cv-btn"
-            >
-              <span>View CV</span>
-            </button>
+            <button type="button" class="nav-cv-btn" id="open-cv-btn">View CV</button>
 
             <button
               type="button"
@@ -140,6 +132,7 @@
                 <span class="hamburger-line"></span>
                 <span class="hamburger-line"></span>
               </span>
+              <span>Menu</span>
             </button>
           </div>
         </div>
@@ -150,9 +143,9 @@
       </div>
 
       <div class="mobile-drawer" id="mobile-nav-drawer" hidden>
-        <nav class="container mobile-drawer-inner" aria-label="Mobile navigation">
+        <nav class="container" aria-label="Mobile navigation">
           <ul class="mobile-nav-list">
-            <li><a class="mobile-nav-link" href="#about">About</a></li>
+            <li><a class="mobile-nav-link" href="#about">Architecture</a></li>
             <li><a class="mobile-nav-link" href="#skills">Skills</a></li>
             <li><a class="mobile-nav-link" href="#projects">Projects</a></li>
             <li><a class="mobile-nav-link" href="#experience">Experience</a></li>
@@ -160,12 +153,8 @@
             <li><a class="mobile-nav-link" href="#contact">Contact</a></li>
           </ul>
           <div class="mobile-drawer-footer">
-            <button
-              type="button"
-              class="btn btn-secondary btn-full"
-              id="mobile-open-cv-btn"
-            >
-              <span>View CV</span>
+            <button type="button" class="btn btn-secondary btn-full" id="mobile-open-cv-btn">
+              View CV
             </button>
           </div>
         </nav>
@@ -173,466 +162,225 @@
     </header>
 
     <main id="main-content">
-      <!-- Hero Section -->
+      <!-- Editorial Tri-Panel Hero -->
       <section class="hero-section" id="home" aria-labelledby="hero-heading">
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <div class="status-pill">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span>South Jakarta, Indonesia</span>
-            </div>
+        <div class="hero-split">
+          <div class="hero-statement">
+            <p class="hero-byline">Ahmad Zuhair Dzulfiqor · South Jakarta</p>
 
             <h1 class="hero-title" id="hero-heading">
-              <span class="word"><span>Ahmad</span></span>
-              <span class="word"><span>Zuhair</span></span>
-              <span class="word"><span class="text-accent">Dzulfiqor</span></span>
+              Software shipped <del class="hero-strike">on paper</del> in
+              <mark class="hero-mark nowrap">Flutter Web,</mark>
+              <mark class="hero-mark nowrap">mobile apps</mark> and
+              <mark class="hero-mark nowrap">SQL systems.</mark>
             </h1>
 
-            <p class="hero-role">Flutter Web Developer | Mobile Developer</p>
+            <p class="hero-lead-role">Flutter Web Developer &amp; Mobile Developer</p>
 
-            <p class="hero-summary">
-              Building mobile and web applications with Flutter, Dart, Spring
-              Boot, and SQL-driven reporting workflows. Focused on reusable
-              Flutter Web architecture, reliable backend integration, and
-              human-centered interface design.
-            </p>
-
-            <div class="hero-cta-row">
-              <a class="btn btn-primary" href="#contact" data-magnetic>
-                <span>Get In Touch</span>
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </a>
-
-              <a class="btn btn-secondary" href="#projects">
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect x="3" y="3" width="7" height="7"></rect>
-                  <rect x="14" y="3" width="7" height="7"></rect>
-                  <rect x="14" y="14" width="7" height="7"></rect>
-                  <rect x="3" y="14" width="7" height="7"></rect>
-                </svg>
-                <span>View Projects</span>
-              </a>
-            </div>
-
-            <div class="hero-socials">
-              <span class="social-label">Connect</span>
-              <div class="social-links">
-                <a
-                  class="social-chip"
-                  href="https://github.com/zzulfiqor"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
-                    ></path>
-                  </svg>
-                  <span>github.com/zzulfiqor</span>
-                </a>
-
-                <a
-                  class="social-chip"
-                  href="https://www.linkedin.com/in/zuhairdzulfiqor/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                    <rect x="2" y="9" width="4" height="12"></rect>
-                    <circle cx="4" cy="4" r="2"></circle>
-                  </svg>
-                  <span>LinkedIn</span>
-                </a>
-
-                <a class="social-chip" href="mailto:zzulfiqor@gmail.com">
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
-                    ></path>
-                    <polyline points="22,6 12,13 2,6"></polyline>
-                  </svg>
-                  <span>zzulfiqor@gmail.com</span>
-                </a>
-              </div>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#contact">Write a Message</a>
+              <a class="text-link" href="#projects">Browse 8 projects</a>
             </div>
           </div>
 
-          <div class="hero-visual">
-            <div class="portrait-stage" id="portrait-stage">
-              <div class="portrait-orb" aria-hidden="true"></div>
-              <div class="portrait-ring" aria-hidden="true"></div>
-              <div class="portrait-frame">
-                <img
-                  src="assets/ahmad-portrait-cutout.webp"
-                  alt="Portrait of Ahmad Zuhair Dzulfiqor, Flutter Web Developer based in Jakarta"
-                  class="portrait-img"
-                  fetchpriority="high"
-                  width="670"
-                  height="929"
-                />
-              </div>
+          <div class="hero-portrait-col">
+            <img
+              src="assets/ahmad-portrait-cutout.webp"
+              alt="Monochrome studio portrait of Ahmad Zuhair Dzulfiqor"
+              class="portrait-img"
+              fetchpriority="high"
+              width="670"
+              height="929"
+            />
+          </div>
 
-              <div class="floating-badge badge-left">
-                <span class="badge-icon" aria-hidden="true">
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
-                    <line x1="12" y1="18" x2="12.01" y2="18"></line>
-                  </svg>
-                </span>
-                <div>
-                  <div class="badge-title">Flutter &amp; Dart</div>
-                  <div class="badge-sub">Mobile &amp; Web UI</div>
-                </div>
-              </div>
+          <div class="hero-bio-col on-dark">
+            <div class="hero-bio-copy">
+              <p class="hero-bio-lead">
+                I'm Ahmad, a software developer building web platforms, Android apps, and reporting workflows.
+              </p>
+              <p class="hero-bio-lead">Currently at X/Link Software.</p>
+              <p class="hero-bio-body">
+                Since May 2023, I have redeveloped internal reporting software with Flutter Web, built a shared internal component framework, and maintained Spring Boot APIs backed by SQL Server, MySQL, and Oracle PL/SQL.
+              </p>
+              <p class="hero-bio-body">
+                Across mobile and web projects, I ship Flutter applications with BLoC and GetX (two live on Google Play), grounded in an Informatics degree and human-computer interaction principles.
+              </p>
+            </div>
 
-              <div class="floating-badge badge-right">
-                <span class="badge-icon" aria-hidden="true">
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
-                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
-                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
-                  </svg>
-                </span>
-                <div>
-                  <div class="badge-title">Spring Boot &amp; SQL</div>
-                  <div class="badge-sub">Reporting Systems</div>
-                </div>
-              </div>
+            <div class="hero-bio-links">
+              <a
+                class="dark-inline-link"
+                href="https://github.com/zzulfiqor"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub
+              </a>
+              <a
+                class="dark-inline-link"
+                href="https://www.linkedin.com/in/zuhairdzulfiqor/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn
+              </a>
+              <a class="dark-inline-link" href="mailto:zzulfiqor@gmail.com">
+                zzulfiqor@gmail.com
+              </a>
             </div>
           </div>
-        </div>
-
-        <!-- Factual Highlight Strip -->
-        <div class="container">
-          <div
-            class="highlights-bar"
-            id="highlights-bar"
-            aria-label="Career summary highlights"
-          ></div>
         </div>
       </section>
 
-      <!-- Bento Overview: About, Architecture Pipeline & Technical Skills -->
+      <!-- Section 01 & 02: End-to-End Architecture & Structured Skills Index -->
       <section class="section-band" id="about" aria-labelledby="about-heading">
         <div class="container">
-          <div class="section-header-row">
-            <div>
-              <p class="eyebrow-mono">ENGINEERING OVERVIEW</p>
-              <h2 class="section-title" id="about-heading">
-                About &amp; End-to-End Stack
-              </h2>
+          <div class="arch-split">
+            <div class="arch-intro">
+              <p class="section-kicker tabular-num">01 / Architecture</p>
+              <h2 class="section-title" id="about-heading">End-to-End Stack</h2>
+              <p class="about-summary-text" id="about-summary"></p>
+            </div>
+
+            <div class="pipeline-box" aria-label="End-to-end reporting architecture">
+              <div
+                class="pipeline-steps"
+                role="tablist"
+                aria-label="Select architecture layer"
+                id="pipeline-tabs"
+              ></div>
+              <div
+                class="pipeline-detail"
+                id="pipeline-detail"
+                role="tabpanel"
+                aria-live="polite"
+              ></div>
             </div>
           </div>
 
-          <div class="bento-grid">
-            <!-- Bento Cell 1 (7 cols): Summary + Interactive End-to-End Pipeline -->
-            <article class="bento-card bento-span-7 spotlight-card">
-              <div class="bento-card-header">
-                <span class="bento-kicker">END-TO-END WORKFLOW</span>
-                <span class="bento-tag">Flutter Web · Spring Boot · SQL</span>
-              </div>
-              <p class="about-text" id="about-summary"></p>
-
-              <div class="pipeline-box" aria-label="End-to-end reporting architecture">
-                <div
-                  class="pipeline-steps"
-                  role="tablist"
-                  aria-label="Select architecture layer"
-                  id="pipeline-tabs"
-                ></div>
-                <div
-                  class="pipeline-detail"
-                  id="pipeline-detail"
-                  role="tabpanel"
-                  aria-live="polite"
-                ></div>
-              </div>
-            </article>
-
-            <!-- Bento Cell 2 (5 cols): Profile Snapshot & Resume Action -->
-            <article class="bento-card bento-span-5 bento-profile spotlight-card">
-              <div class="bento-card-header">
-                <span class="bento-kicker">PROFILE SNAPSHOT</span>
-                <span class="status-pill-inline">
-                  <span class="status-dot" aria-hidden="true"></span>
-                  Active at X/Link
-                </span>
-              </div>
-
-              <div class="snapshot-list">
-                <div class="snapshot-row">
-                  <span class="snapshot-label">Base Location</span>
-                  <span class="snapshot-value">South Jakarta, Indonesia</span>
-                </div>
-                <div class="snapshot-row">
-                  <span class="snapshot-label">Current Role</span>
-                  <span class="snapshot-value">Software Developer · X/Link</span>
-                </div>
-                <div class="snapshot-row">
-                  <span class="snapshot-label">Degree &amp; GPA</span>
-                  <span class="snapshot-value mono-num">B.Informatics · 3.69 / 4.00</span>
-                </div>
-                <div class="snapshot-row">
-                  <span class="snapshot-label">Core Focus</span>
-                  <span class="snapshot-value">Mobile, Flutter Web &amp; Reporting</span>
-                </div>
-              </div>
-
-              <div class="bento-profile-actions">
-                <button
-                  type="button"
-                  class="btn btn-primary btn-full"
-                  id="about-cv-btn"
-                >
-                  <span>View CV</span>
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                    <polyline points="14 2 14 8 20 8"></polyline>
-                  </svg>
-                </button>
-              </div>
-            </article>
-          </div>
-
-          <!-- Bento Skills Row -->
           <div class="skills-band" id="skills" aria-labelledby="skills-heading">
             <div class="section-header-row">
               <div>
-                <p class="eyebrow-mono">6 CORE DOMAINS</p>
+                <p class="section-kicker tabular-num">02 / Capabilities</p>
                 <h2 class="section-title" id="skills-heading">Technical Skills</h2>
               </div>
             </div>
-            <div class="bento-skills-grid" id="skills-grid"></div>
+            <div class="skills-index-grid" id="skills-grid"></div>
           </div>
         </div>
       </section>
 
-      <!-- Selected Projects: Editorial 2-Column Archive -->
-      <section
-        class="section-band projects-timeline"
-        id="projects"
-        aria-labelledby="projects-heading"
-      >
-        <div class="tl-pin" id="projects-pin">
-          <div class="tl-frame">
-            <div class="container">
-              <div class="section-header-row">
-                <div>
-                  <p class="eyebrow-mono">CAREER TIMELINE · 2020 TO NOW</p>
-                  <h2 class="section-title" id="projects-heading">Selected Projects</h2>
-                  <p class="section-subtitle">
-                    From an Android internship in 2020 to Flutter Web frameworks today.
-                  </p>
-                </div>
-                <a
-                  class="text-link"
-                  href="https://github.com/zzulfiqor"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span>Explore GitHub</span>
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg>
-                </a>
-              </div>
-
-            </div>
-
-            <div class="tl-viewport" id="projects-viewport">
-              <ol
-                class="tl-track"
-                id="projects-grid"
-                aria-label="Projects in chronological order"
-              ></ol>
-            </div>
-            <p class="tl-hint" aria-hidden="true">Scroll to travel the timeline</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Experience & Academic Journey: Sticky Editorial Rail + Architectural Timeline -->
-      <section
-        class="section-band"
-        id="experience"
-        aria-labelledby="experience-heading"
-      >
+      <!-- Section 03: Selected Projects Editorial Ledger -->
+      <section class="section-band" id="projects" aria-labelledby="projects-heading">
         <div class="container">
           <div class="section-header-row">
             <div>
-              <p class="eyebrow-mono">CAREER &amp; EDUCATION</p>
-              <h2 class="section-title" id="experience-heading">Experience</h2>
+              <p class="section-kicker tabular-num">03 / Selected Work (2020 - 2026)</p>
+              <h2 class="section-title" id="projects-heading">Selected Projects</h2>
+              <p class="section-subtitle">
+                Chronological ledger from my latest open-source Flutter Web starter back to my 2020 Android internship.
+              </p>
             </div>
+            <a
+              class="text-link"
+              href="https://github.com/zzulfiqor"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Visit GitHub Profile
+            </a>
           </div>
+
+          <ol
+            class="project-ledger"
+            id="projects-grid"
+            aria-label="Selected projects from newest to oldest"
+          ></ol>
         </div>
-        <div class="container editorial-split">
-          <div class="editorial-sticky-rail">
-            <div class="surface-card experience-summary-card spotlight-card">
-              <div class="exp-header">
-                <div>
-                  <p class="eyebrow-mono">PROFESSIONAL EXPERIENCE</p>
-                  <h3 class="panel-title" id="experience-role-heading">
-                    <span class="nowrap">Software Developer ·</span>
-                    <span class="nowrap">X/Link Software</span>
-                  </h3>
-                </div>
-                <span class="period-pill">May 2023 – Present</span>
-              </div>
+      </section>
 
-              <p class="rail-desc">
-                Building reusable Flutter Web frameworks, reporting workflows,
-                Spring Boot services, SQL Server/MySQL stored procedures, and
-                Docker/Nginx deployments.
-              </p>
-
-              <div
-                class="layer-tabs"
-                role="tablist"
-                aria-label="Filter experience highlights by technical layer"
-                id="exp-layer-tabs"
-              ></div>
+      <!-- Section 04: Experience, Education & Credentials -->
+      <section class="section-band" id="experience" aria-labelledby="experience-heading">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <p class="section-kicker tabular-num">04 / Career &amp; Background</p>
+              <h2 class="section-title" id="experience-heading">Experience &amp; Education</h2>
             </div>
-
-            <article class="surface-card edu-card spotlight-card" aria-labelledby="education-heading">
-              <div class="card-top-row">
-                <p class="eyebrow-mono">EDUCATION</p>
-                <span class="gpa-pill">GPA 3.69 / 4.00</span>
-              </div>
-              <h3 class="panel-title" id="education-heading">
-                Bachelor of Informatics
-              </h3>
-              <p class="edu-institution">
-                Universitas Amikom Yogyakarta · <span class="nowrap">Sep 2017 – Dec 2022</span>
-              </p>
-              <p class="edu-location">Yogyakarta, Indonesia</p>
-
-              <div class="coursework-block">
-                <h3 class="sub-label">Relevant Coursework</h3>
-                <div class="pill-wrap" id="coursework-list"></div>
-              </div>
-
-              <div class="coursework-block">
-                <h3 class="sub-label">Earlier Education</h3>
-                <ul class="edu-earlier" id="edu-earlier-list"></ul>
-              </div>
-            </article>
-
-            <article class="surface-card cert-card spotlight-card" aria-labelledby="cert-heading">
-              <p class="eyebrow-mono">CREDENTIALS</p>
-              <h3 class="panel-title" id="cert-heading">Certifications &amp; Assessments</h3>
-              <ul class="cert-list" id="cert-list"></ul>
-            </article>
           </div>
 
-          <div class="exp-timeline-col">
-            <ol class="exp-timeline" id="exp-highlights-list"></ol>
+          <div class="editorial-split">
+            <div class="editorial-sticky-rail">
+              <div class="experience-summary-card">
+                <div class="exp-header">
+                  <div>
+                    <p class="section-kicker">Current Role</p>
+                    <h3 class="panel-title" id="experience-role-heading">
+                      Software Developer, X/Link Software
+                    </h3>
+                  </div>
+                  <span class="period-note">May 2023 - Present</span>
+                </div>
+
+                <p class="rail-desc">
+                  Building reusable Flutter Web frameworks, reporting workflows, Spring Boot services, SQL Server/MySQL stored procedures, and Docker/Nginx deployments.
+                </p>
+
+                <div
+                  class="layer-tabs"
+                  role="tablist"
+                  aria-label="Filter experience highlights by technical layer"
+                  id="exp-layer-tabs"
+                ></div>
+              </div>
+
+              <article class="edu-card" aria-labelledby="education-heading">
+                <div class="card-top-row">
+                  <p class="section-kicker">Education</p>
+                  <span class="period-note">GPA 3.69 / 4.00</span>
+                </div>
+                <h3 class="panel-title" id="education-heading">Bachelor of Informatics</h3>
+                <p class="edu-institution">
+                  Universitas Amikom Yogyakarta · <span class="nowrap">Sep 2017 - Dec 2022</span>
+                </p>
+                <p class="edu-location">Yogyakarta, Indonesia</p>
+
+                <div class="coursework-block">
+                  <p class="sub-label">Relevant Coursework</p>
+                  <p class="coursework-line" id="coursework-list"></p>
+                </div>
+
+                <div class="coursework-block">
+                  <p class="sub-label">Earlier Education</p>
+                  <ul class="edu-earlier" id="edu-earlier-list"></ul>
+                </div>
+              </article>
+
+              <article class="cert-card" aria-labelledby="cert-heading">
+                <p class="section-kicker">Credentials</p>
+                <h3 class="panel-title" id="cert-heading">Certifications &amp; Assessments</h3>
+                <ul class="cert-list" id="cert-list"></ul>
+              </article>
+            </div>
+
+            <div class="exp-timeline-col">
+              <p class="exp-filter-status" id="exp-filter-status" aria-live="polite"></p>
+              <ol class="exp-timeline" id="exp-highlights-list"></ol>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Contact CTA Banner & Composer -->
-      <!-- Writing: summaries of LinkedIn posts -->
+      <!-- Section 05: Writing on Flutter Web -->
       <section class="section-band" id="writing" aria-labelledby="writing-heading">
         <div class="container">
           <div class="section-header-row">
             <div>
-              <p class="eyebrow-mono">NOTES FROM LINKEDIN</p>
+              <p class="section-kicker tabular-num">05 / Field Notes</p>
               <h2 class="section-title" id="writing-heading">Writing on Flutter Web</h2>
               <p class="section-subtitle">
-                Field notes from shipping Flutter Web and Spring Boot in production. Posts are in Bahasa Indonesia.
+                Summaries of LinkedIn notes from shipping Flutter Web and Spring Boot in production. Original posts are in Bahasa Indonesia.
               </p>
             </div>
             <a
@@ -641,21 +389,7 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span>Read the posts on LinkedIn</span>
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
+              Read posts on LinkedIn
             </a>
           </div>
 
@@ -663,37 +397,27 @@
         </div>
       </section>
 
+      <!-- Section 06: Direct Contact & Email Composer -->
       <section class="section-band contact-section" id="contact" aria-labelledby="contact-heading">
         <div class="container">
-          <div class="contact-banner surface-card">
+          <div class="contact-banner">
             <div class="contact-banner-intro">
-              <div class="contact-icon-box" aria-hidden="true">
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path
-                    d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
-                  ></path>
-                  <polyline points="22,6 12,13 2,6"></polyline>
-                </svg>
-              </div>
-              <div>
-                <h2 class="panel-title" id="contact-heading">
-                  Let&apos;s Work Together
-                </h2>
-                <p class="contact-sub">
-                  Open to discussing Flutter mobile/web applications, reporting
-                  workflows, and backend engineering collaborations.
-                </p>
-              </div>
+              <p class="section-kicker tabular-num">06 / Contact</p>
+              <h2 class="section-title" id="contact-heading">Work Together</h2>
+              <p class="contact-sub">
+                Open to discussing Flutter mobile/web applications, reporting workflows, and backend engineering collaborations.
+              </p>
             </div>
+
+            <button
+              type="button"
+              class="btn btn-primary"
+              id="toggle-message-form-btn"
+              aria-expanded="false"
+              aria-controls="contact-form-panel"
+            >
+              Compose Email
+            </button>
 
             <div class="contact-quick-grid">
               <div class="contact-quick-item">
@@ -708,22 +432,7 @@
                     data-copy="zzulfiqor@gmail.com"
                     aria-label="Copy email address"
                   >
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                      <path
-                        d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
-                      ></path>
-                    </svg>
+                    Copy
                   </button>
                 </div>
               </div>
@@ -740,22 +449,7 @@
                     data-copy="+6281215819957"
                     aria-label="Copy phone number"
                   >
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                      <path
-                        d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
-                      ></path>
-                    </svg>
+                    Copy
                   </button>
                 </div>
               </div>
@@ -779,44 +473,14 @@
                 <span class="quick-text">South Jakarta, Indonesia</span>
               </div>
             </div>
-
-            <button
-              type="button"
-              class="btn btn-primary"
-              id="toggle-message-form-btn"
-              data-magnetic
-              aria-expanded="false"
-              aria-controls="contact-form-panel"
-            >
-              <span>Send a Message</span>
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <line x1="22" y1="2" x2="11" y2="13"></line>
-                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-              </svg>
-            </button>
           </div>
 
-          <div
-            class="contact-form-panel surface-card"
-            id="contact-form-panel"
-            hidden
-          >
+          <div class="contact-form-panel" id="contact-form-panel" hidden>
             <div class="form-panel-header">
               <div>
                 <h3 class="panel-title">Compose Email Message</h3>
                 <p class="contact-sub">
-                  Prepares a message directly for your default email app, with a
-                  copyable fallback if no mail client is configured.
+                  Prepares a message directly for your default email app, with a copyable fallback if no mail client is configured.
                 </p>
               </div>
               <button
@@ -852,7 +516,7 @@
                     name="name"
                     type="text"
                     autocomplete="name"
-                    placeholder="e.g. Budi Santoso"
+                    placeholder="Your Name"
                     aria-describedby="error-name"
                     required
                   />
@@ -867,7 +531,7 @@
                     name="email"
                     type="email"
                     autocomplete="email"
-                    placeholder="e.g. budi@company.com"
+                    placeholder="email@example.com"
                     aria-describedby="error-email"
                     required
                   />
@@ -882,7 +546,7 @@
                   id="sender-subject"
                   name="subject"
                   type="text"
-                  placeholder="e.g. Flutter Developer Opportunity"
+                  placeholder="Role or project inquiry"
                 />
               </div>
 
@@ -901,14 +565,8 @@
               </div>
 
               <div class="form-actions">
-                <button type="submit" class="btn btn-primary">
-                  Open in Email Client
-                </button>
-                <button
-                  type="button"
-                  class="btn btn-secondary"
-                  id="copy-draft-btn"
-                >
+                <button type="submit" class="btn btn-primary">Open in Email Client</button>
+                <button type="button" class="btn btn-secondary" id="copy-draft-btn">
                   Copy Message Text
                 </button>
               </div>
@@ -926,11 +584,11 @@
       </section>
     </main>
 
-    <footer class="site-footer">
+    <footer class="site-footer on-dark">
       <div class="container footer-inner">
-        <div class="footer-brand">
+        <div>
           <a class="brand" href="#top" aria-label="Ahmad Zuhair Dzulfiqor, back to top">
-            <span>Ahmad <span class="brand-accent">Zuhair</span></span>
+            <span>Ahmad <span class="brand-mark">Zuhair</span></span>
           </a>
           <p class="footer-copy">
             &copy; 2026 Ahmad Zuhair Dzulfiqor · South Jakarta, Indonesia
@@ -939,7 +597,7 @@
 
         <nav class="footer-nav" aria-label="Footer navigation">
           <a href="#home">Home</a>
-          <a href="#about">About</a>
+          <a href="#about">Architecture</a>
           <a href="#skills">Skills</a>
           <a href="#projects">Projects</a>
           <a href="#experience">Experience</a>
@@ -947,11 +605,7 @@
           <a href="#contact">Contact</a>
         </nav>
 
-        <a
-          class="back-to-top"
-          href="#top"
-          aria-label="Back to top"
-        >
+        <a class="back-to-top" href="#top" aria-label="Back to top">
           <svg
             width="18"
             height="18"
@@ -978,11 +632,11 @@
       aria-labelledby="modal-project-title"
       hidden
     >
-      <div class="modal-dialog surface-card">
+      <div class="modal-dialog">
         <div class="modal-header">
           <div>
-            <p class="eyebrow-mono" id="modal-project-meta"></p>
-            <h2 class="modal-title" id="modal-project-title"></h2>
+            <p class="modal-meta" id="modal-project-meta">Project Overview</p>
+            <h2 class="modal-title" id="modal-project-title">Project Details</h2>
           </div>
           <button
             type="button"
@@ -1009,7 +663,7 @@
 
         <p class="modal-desc" id="modal-project-summary"></p>
         <ul class="modal-bullets" id="modal-project-details"></ul>
-        <div class="pill-wrap" id="modal-project-stack"></div>
+        <p class="modal-stack-line" id="modal-project-stack"></p>
 
         <div class="modal-footer">
           <a
@@ -1020,21 +674,6 @@
             rel="noopener noreferrer"
           >
             <span id="modal-project-link-label">Visit GitHub Profile</span>
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-              <polyline points="15 3 21 3 21 9"></polyline>
-              <line x1="10" y1="14" x2="21" y2="3"></line>
-            </svg>
           </a>
           <button
             type="button"
@@ -1056,34 +695,15 @@
       aria-labelledby="cv-modal-title"
       hidden
     >
-      <div class="modal-dialog modal-dialog-lg surface-card">
+      <div class="modal-dialog modal-dialog-lg">
         <div class="modal-header no-print">
           <div>
-            <p class="eyebrow-mono">CURRICULUM VITAE</p>
-            <h2 class="modal-title" id="cv-modal-title">
-              Ahmad Zuhair Dzulfiqor
-            </h2>
+            <p class="modal-meta">Curriculum Vitae</p>
+            <h2 class="modal-title" id="cv-modal-title">Ahmad Zuhair Dzulfiqor</h2>
           </div>
           <div class="modal-header-actions">
             <button type="button" class="btn btn-primary btn-sm" id="print-cv-btn">
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <polyline points="6 9 6 2 18 2 18 9"></polyline>
-                <path
-                  d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"
-                ></path>
-                <rect x="6" y="14" width="12" height="8"></rect>
-              </svg>
-              <span>Print / Save PDF</span>
+              Print / Save PDF
             </button>
             <button
               type="button"

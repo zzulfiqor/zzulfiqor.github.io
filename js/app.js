@@ -1,4 +1,3 @@
-import { initHeroHighlights } from "./sections/hero.js";
 import { initAboutSection } from "./sections/about.js";
 import { initProjectsSection } from "./sections/projects.js";
 import { initExperienceSection } from "./sections/experience.js";
@@ -8,7 +7,6 @@ import { initNavigation } from "./features/navigation.js";
 import { initMotion } from "./features/motion.js";
 
 function bootstrap() {
-  initHeroHighlights();
   initAboutSection();
   initProjectsSection();
   initExperienceSection();

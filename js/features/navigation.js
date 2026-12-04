@@ -3,7 +3,7 @@ import { resolveActiveSectionId } from "../utils.js";
 
 const DRAWER_EXIT_FALLBACK_MS = 170;
 const SCROLL_ELEVATION_THRESHOLD_PX = 16;
-const HEADER_OFFSET_PX = 76;
+const HEADER_OFFSET_PX = 80;
 
 /**
  * Initializes the sticky header scroll state, desktop sliding underline bar,
